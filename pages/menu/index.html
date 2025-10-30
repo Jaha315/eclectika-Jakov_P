@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta name="title" content="Ресторан Эклектика в Москве | Меню">
+    <meta name="description"
+        content="Ресторан «Эклектика» — это место, где сочетаются утонченный вкус и теплая атмосфера. «Эклектика» предлагает уютные залы для семейных ужинов, романтических свиданий и деловых обедов. Мы ценим ваше время и комфорт, поэтому обеспечиваем высокий уровень сервиса.">
+    <meta name="keywords" content="ресторан, restaurant, Москва, обед, ужин, эклектика, кухня, блюда, еда">
+    <meta name="robots" content="index, follow">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="language" content="ru">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="robots" content="index,follow">
+
+    <title>🍽️ Ресторан Эклектика в Москве | Меню 🍷</title>
+
+    <script>
+        const text = "🍽️ Ресторан Эклектика в Москве | Меню 🍷";
+        const windowSize = 30;       // длина видимой части
+        const speed = 125;            // чем меньше — тем быстрее
+        const pauseTime = 1000;      // пауза после полного прохода
+
+        const paddedText = " ".repeat(windowSize) + text; // пробелы слева для fade-in
+        let offset = 0;
+        let lastTime = 0;
+        let paused = false;
+        let pauseUntil = 0;
+
+        const titleTag = document.querySelector("title");
+
+        function updateTitle(time) {
+        if (paused) return;
+
+        // Пауза после полного прохода текста
+        if (offset >= paddedText.length && time < pauseUntil) {
+            requestAnimationFrame(updateTitle);
+            return;
+        }
+
+        if (offset >= paddedText.length && time >= pauseUntil) {
+            offset = 0;
+        }
+
+        if (time - lastTime >= speed) {
+            const visibleChars = Math.min(windowSize, offset + windowSize > paddedText.length ? paddedText.length - offset : windowSize);
+            const fadeText = " ".repeat(windowSize - visibleChars) + paddedText.slice(offset, offset + visibleChars);
+
+            titleTag.textContent = fadeText;
+
+            offset++;
+            if (offset >= paddedText.length) pauseUntil = time + pauseTime;
+
+            lastTime = time;
+        }
+
+        requestAnimationFrame(updateTitle);
+        }
+
+        // Пауза при неактивной вкладке
+        document.addEventListener("visibilitychange", () => {
+        paused = document.hidden;
+        if (!paused) requestAnimationFrame(updateTitle);
+        });
+
+        // Запускаем анимацию
+        requestAnimationFrame(updateTitle);
+    </script>
+    
+
+    <link rel="stylesheet" href="../../styles/fonts.css">
+    <link rel="stylesheet" href="../../styles/menu.css">
+    <link rel="stylesheet" href="../../styles/navbar.css">
+    <link rel="stylesheet" href="../../styles/colors.css">
+    <link rel="stylesheet" href="../../styles/common.css">
+
+  </head>
+  <body>
+    <header>
+        <nav class="menu">
+            <h1>Эклектика</h1>
+            <div class="header-burger"><span></span></div>
+            <ul class="menu-list">
+                <li><a class="transition-link" href="../../index.html">Главная</a></li>
+                <li><a class="transition-link" href="index.html">Меню</a></li>
+                <li><a class="transition-link" href="../contact/index.html">Контакты</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <main>
+        <section class="container">
+            <div class="menu-content">
+
+                <div class="wrapper">
+                    <div class="nav-menu">
+                        <ul class="nav-menu__list">
+                            <li class="menu-button active" data-category="main"><a href="#">Основные блюда</a></li>
+                            <li class="menu-button" data-category="snacks"><a href="#">Закуски и салаты</a></li>
+                            <li class="menu-button" data-category="desserts"><a href="#">Десерты</a></li>
+                        </ul>
+                    </div>
+    
+                    <!--Основные блюда-->
+                    <div class="menu-items active" id="main-category">
+                        <div class="menu-items__item">
+                            <div class="product__card">
+                                <div class="item__pict">
+                                    <img src="../../assets/images-gallery/menu/m/1.webp" alt="#"/>
+                                </div>
+                                <div class="item-desc">
+                                    <div class="item-desc__up">
+                                        <p>Дорадо с овощами гриль</p>
+                                        <p>1500₽</p>
+                                    </div>
+                                    <button class="item-desc__btn">
+                                        Подробнее
+                                    </button>
+                                    <div class="item-modal">
+                                        <div class="item-modal__overlay"></div>
+                                        <div class="item-modal__content">
+                                            <button class="item-modal__close">
+                                                <span></span>
+                                            </button>
+                                            <div class="item-modal__body">
+                                                <h4>Дорадо с овощами гриль</h4>
+                                                <p class="modal_txt-kk">450 ккал</p>
+                                                <h3>1500₽</h3>
+                                                <p class="modal_txt">
+                                                    Утонченный торт, джелато, эспрессо, пряные семечки 
+                                                    и свежая земляника в гармонии в каждом кусочке.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="menu-items__item">
+                            <div class="product__card">
+                                <div class="item__pict">
+                                    <img src="../../assets/images-gallery/menu/m/2.webp" alt="#"/>
+                                </div>
+                                <div class="item-desc">
+                                    <div class="item-desc__up">
+                                        <p>Стейк из премиальной вырезки с брокколи и горчичным соусом</p>
+                                        <p>2350₽</p>
+                                    </div>
+                                    <button class="item-desc__btn">
+                                        Подробнее
+                                    </button>
+                                </div>
+                                
+                                <div class="item-modal">
+                                    <div class="item-modal__overlay"></div>
+                                    <div class="item-modal__content">
+                                        <button class="item-modal__close">
+                                            <span></span>
+                                        </button>
+                                        <div class="item-modal__body">
+                                            <h4>Дорадо с овощами гриль</h4>
+                                            <p class="modal_txt-kk">450 ккал</p>
+                                            <h3>1500₽</h3>
+                                            <p class="modal_txt">
+                                                Утонченный торт, джелато, эспрессо, пряные семечки 
+                                                и свежая земляника в гармонии в каждом кусочке.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="menu-items__item">
+                            <div class="product__card">
+                                <div class="item__pict">
+                                    <img src="../../assets/images-gallery/menu/m/3.webp" alt="#"/>
+                                </div>
+                                <div class="item-desc">
+                                    <div class="item-desc__up">
+                                        <p>Тушеная козлятина на кости с картофельным пюре на сливках</p>
+                                        <p>2500₽</p>
+                                    </div>
+                                    <button class="item-desc__btn">
+                                        Подробнее
+                                    </button>
+                                </div>
+                                
+                                <div class="item-modal">
+                                    <div class="item-modal__overlay"></div>
+                                    <div class="item-modal__content">
+                                        <button class="item-modal__close">
+                                            <span></span>
+                                        </button>
+                                        <div class="item-modal__body">
+                                            <h4>Дорадо с овощами гриль</h4>
+                                            <p class="modal_txt-kk">450 ккал</p>
+                                            <h3>1500₽</h3>
+                                            <p class="modal_txt">
+                                                Утонченный торт, джелато, эспрессо, пряные семечки 
+                                                и свежая земляника в гармонии в каждом кусочке.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-items__item">
+                            <div class="product__card">
+                                <div class="item__pict">
+                                    <img src="../../assets/images-gallery/menu/m/4.webp" alt="#"/>
+                                </div>
+                                <div class="item-desc">
+                                    <div class="item-desc__up">
+                                        <p>Итальянская классическая лазанья с говядиной в свежих томатах</p>
+                                        <p>1450₽</p>
+                                    </div>
+                                    <button class="item-desc__btn">
+                                        Подробнее
+                                    </button>
+                                </div>
+                                
+                                <div class="item-modal">
+                                    <div class="item-modal__overlay"></div>
+                                    <div class="item-modal__content">
+                                        <button class="item-modal__close">
+                                            <span></span>
+                                        </button>
+                                        <div class="item-modal__body">
+                                            <h4>Дорадо с овощами гриль</h4>
+                                            <p class="modal_txt-kk">450 ккал</p>
+                                            <h3>1500₽</h3>
+                                            <p class="modal_txt">
+                                                Утонченный торт, джелато, эспрессо, пряные семечки 
+                                                и свежая земляника в гармонии в каждом кусочке.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-items__item">
+                            <div class="product__card">
+                                <div class="item__pict">
+                                    <img src="../../assets/images-gallery/menu/m/5.webp" alt="#"/>
+                                </div>
+                                <div class="item-desc">
+                                    <div class="item-desc__up">
+                                        <p>Вок с рисом и курицей под соусом терияки</p>
+                                        <p>1000₽</p>
+                                    </div>
+                                    <button class="item-desc__btn">
+                                        Подробнее
+                                    </button>
+                                </div>
+                                
+                                <div class="item-modal">
+                                    <div class="item-modal__overlay"></div>
+                                    <div class="item-modal__content">
+                                        <button class="item-modal__close">
+                                            <span></span>
+                                        </button>
+                                        <div class="item-modal__body">
+                                            <h4>Дорадо с овощами гриль</h4>
+                                            <p class="modal_txt-kk">450 ккал</p>
+                                            <h3>1500₽</h3>
+                                            <p class="modal_txt">
+                                                Утонченный торт, джелато, эспрессо, пряные семечки 
+                                                и свежая земляника в гармонии в каждом кусочке.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-items__item">
+                            <div class="product__card">
+                                <div class="item__pict">
+                                    <img src="../../assets/images-gallery/menu/m/6.webp" alt="#"/>
+                                </div>
+                                <div class="item-desc">
+                                    <div class="item-desc__up">
+                                        <p>Хинкали с говядиной, калакури и аджарским соусом</p>
+                                        <p>1250₽</p>
+                                    </div>
+                                    <button class="item-desc__btn">
+                                        Подробнее
+                                    </button>
+                                </div>
+                                
+                                <div class="item-modal">
+                                    <div class="item-modal__overlay"></div>
+                                    <div class="item-modal__content">
+                                        <button class="item-modal__close">
+                                            <span></span>
+                                        </button>
+                                        <div class="item-modal__body">
+                                            <h4>Дорадо с овощами гриль</h4>
+                                            <p class="modal_txt-kk">450 ккал</p>
+                                            <h3>1500₽</h3>
+                                            <p class="modal_txt">
+                                                Утонченный торт, джелато, эспрессо, пряные семечки 
+                                                и свежая земляника в гармонии в каждом кусочке.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+    
+    
+                    <!--Закуски и салаты-->
+                    <div class="menu-items hidden" id="snacks-category">
+                        <div class="menu-items__item">
+                            <div class="product__card">
+                                
+                                <div class="item__pict">
+                                    <img src="../../assets/images-gallery/menu/s/1.webp" alt="#"/>
+                                </div>
+                                <div class="item-desc">
+                                    <div class="item-desc__up">
+                                        <p>Индийские лепешки с зеленым горошком в сливочном соусе</p>
+                                        <p>750₽</p>
+                                    </div>
+                                    <button class="item-desc__btn">
+                                        Подробнее
+                                    </button>
+                                </div>
+                                <div class="item-modal">
+                                    <div class="item-modal__overlay"></div>
+                                    <div class="item-modal__content">
+                                        <button class="item-modal__close">
+                                            <span></span>
+                                        </button>
+                                        <div class="item-modal__body">
+                                            <h4>Дорадо с овощами гриль</h4>
+                                            <p class="modal_txt-kk">450 ккал</p>
+                                            <h3>1500₽</h3>
+                                            <p class="modal_txt">
+                                                Утонченный торт, джелато, эспрессо, пряные семечки 
+                                                и свежая земляника в гармонии в каждом кусочке.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-items__item">
+                            <div class="product__card">
+                                
+                                <div class="item__pict">
+                                    <img src="../../assets/images-gallery/menu/s/2.webp" alt="#"/>
+                                </div>
+                                <div class="item-desc">
+                                    <div class="item-desc__up">
+                                        <p>Жгучие гриль-перцы</p>
+                                        <p>850₽</p>
+                                    </div>
+                                    <button class="item-desc__btn">
+                                        Подробнее
+                                    </button>
+                                </div>
+                                <div class="item-modal">
+                                    <div class="item-modal__overlay"></div>
+                                    <div class="item-modal__content">
+                                        <button class="item-modal__close">
+                                            <span></span>
+                                        </button>
+                                        <div class="item-modal__body">
+                                            <h4>Дорадо с овощами гриль</h4>
+                                            <p class="modal_txt-kk">450 ккал</p>
+                                            <h3>1500₽</h3>
+                                            <p class="modal_txt">
+                                                Утонченный торт, джелато, эспрессо, пряные семечки 
+                                                и свежая земляника в гармонии в каждом кусочке.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-items__item">
+                            <div class="product__card">
+                                <div class="item__pict">
+                                    <img src="../../assets/images-gallery/menu/s/3.webp" alt="#"/>
+                                </div>
+                                <div class="item-desc">
+                                    <div class="item-desc__up">
+                                        <p>Греческий салат</p>
+                                        <p>550₽</p>
+                                    </div>
+                                    <button class="item-desc__btn">
+                                        Подробнее
+                                    </button>
+                                </div>
+                                <div class="item-modal">
+                                    <div class="item-modal__overlay"></div>
+                                    <div class="item-modal__content">
+                                        <button class="item-modal__close">
+                                            <span></span>
+                                        </button>
+                                        <div class="item-modal__body">
+                                            <h4>Дорадо с овощами гриль</h4>
+                                            <p class="modal_txt-kk">450 ккал</p>
+                                            <h3>1500₽</h3>
+                                            <p class="modal_txt">
+                                                Утонченный торт, джелато, эспрессо, пряные семечки 
+                                                и свежая земляника в гармонии в каждом кусочке.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-items__item">
+                            <div class="product__card">
+                                
+                                <div class="item__pict">
+                                    <img src="../../assets/images-gallery/menu/s/4.webp" alt="#"/>
+                                </div>
+                                <div class="item-desc">
+                                    <div class="item-desc__up">
+                                        <p>Брускетта с томатами и оливковым маслом</p>
+                                        <p>450₽</p>
+                                    </div>
+                                    <button class="item-desc__btn">
+                                        Подробнее
+                                    </button>
+                                </div>
+                                <div class="item-modal">
+                                    <div class="item-modal__overlay"></div>
+                                    <div class="item-modal__content">
+                                        <button class="item-modal__close">
+                                            <span></span>
+                                        </button>
+                                        <div class="item-modal__body">
+                                            <h4>Дорадо с овощами гриль</h4>
+                                            <p class="modal_txt-kk">450 ккал</p>
+                                            <h3>1500₽</h3>
+                                            <p class="modal_txt">
+                                                Утонченный торт, джелато, эспрессо, пряные семечки 
+                                                и свежая земляника в гармонии в каждом кусочке.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-items__item">
+                            <div class="product__card">
+                                <div class="item__pict">
+                                    <img src="../../assets/images-gallery/menu/s/5.webp" alt="#"/>
+                                </div>
+                                <div class="item-desc">
+                                    <div class="item-desc__up">
+                                        <p>Морской коктейль</p>
+                                        <p>850₽</p>
+                                    </div>
+                                    <button class="item-desc__btn">
+                                        Подробнее
+                                    </button>
+                                </div>
+                                <div class="item-modal">
+                                    <div class="item-modal__overlay"></div>
+                                    <div class="item-modal__content">
+                                        <button class="item-modal__close">
+                                            <span></span>
+                                        </button>
+                                        <div class="item-modal__body">
+                                            <h4>Дорадо с овощами гриль</h4>
+                                            <p class="modal_txt-kk">450 ккал</p>
+                                            <h3>1500₽</h3>
+                                            <p class="modal_txt">
+                                                Утонченный торт, джелато, эспрессо, пряные семечки 
+                                                и свежая земляника в гармонии в каждом кусочке.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-items__item">
+                            <div class="product__card">
+                                <div class="item__pict">
+                                    <img src="../../assets/images-gallery/menu/s/6.webp" alt="#"/>
+                                </div>
+                                <div class="item-desc">
+                                    <div class="item-desc__up">
+                                        <p>Сырные палочки из моцарелы с клююквенным соусом</p>
+                                        <p>850₽</p>
+                                    </div>
+                                    <button class="item-desc__btn">
+                                        Подробнее
+                                    </button>
+                                </div>
+                                <div class="item-modal">
+                                    <div class="item-modal__overlay"></div>
+                                    <div class="item-modal__content">
+                                        <button class="item-modal__close">
+                                            <span></span>
+                                        </button>
+                                        <div class="item-modal__body">
+                                            <h4>Дорадо с овощами гриль</h4>
+                                            <p class="modal_txt-kk">450 ккал</p>
+                                            <h3>1500₽</h3>
+                                            <p class="modal_txt">
+                                                Утонченный торт, джелато, эспрессо, пряные семечки 
+                                                и свежая земляника в гармонии в каждом кусочке.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+    
+    
+                    <!--Десерты-->
+                    <div class="menu-items hidden" id="desserts-category">
+                        <div class="menu-items__item">
+                            <div class="product__card">
+                                <div class="item__pict">
+                                    <img src="../../assets/images-gallery/menu/d/1.webp" alt="#"/>
+                                </div>
+                                <div class="item-desc">
+                                    <div class="item-desc__up">
+                                        <p>Тыквенное наслаждение</p>
+                                        <p>500₽</p>
+                                    </div>
+                                    <button class="item-desc__btn">
+                                        Подробнее
+                                    </button>
+                                </div>
+                                <div class="item-modal">
+                                    <div class="item-modal__overlay"></div>
+                                    <div class="item-modal__content">
+                                        <button class="item-modal__close">
+                                            <span></span>
+                                        </button>
+                                        <div class="item-modal__body">
+                                            <h4>Дорадо с овощами гриль</h4>
+                                            <p class="modal_txt-kk">450 ккал</p>
+                                            <h3>1500₽</h3>
+                                            <p class="modal_txt">
+                                                Утонченный торт, джелато, эспрессо, пряные семечки 
+                                                и свежая земляника в гармонии в каждом кусочке.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-items__item">
+                            <div class="product__card">
+                                <div class="item__pict">
+                                    <img src="../../assets/images-gallery/menu/d/2.webp" alt="#"/>
+                                </div>
+                                <div class="item-desc">
+                                    <div class="item-desc__up">
+                                        <p>Шоколадная симфония</p>
+                                        <p>350₽</p>
+                                    </div>
+                                    <button class="item-desc__btn">
+                                        Подробнее
+                                    </button>
+                                </div>
+                                <div class="item-modal">
+                                    <div class="item-modal__overlay"></div>
+                                    <div class="item-modal__content">
+                                        <button class="item-modal__close">
+                                            <span></span>
+                                        </button>
+                                        <div class="item-modal__body">
+                                            <h4>Дорадо с овощами гриль</h4>
+                                            <p class="modal_txt-kk">450 ккал</p>
+                                            <h3>1500₽</h3>
+                                            <p class="modal_txt">
+                                                Утонченный торт, джелато, эспрессо, пряные семечки 
+                                                и свежая земляника в гармонии в каждом кусочке.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-items__item">
+                            <div class="product__card">
+                                <div class="item__pict">
+                                    <img src="../../assets/images-gallery/menu/d/3.webp" alt="#"/>
+                                </div>
+                                <div class="item-desc">
+                                    <div class="item-desc__up">
+                                        <p>Тарт с кремом из кешью, карамелью и кумкватами</p>
+                                        <p>500₽</p>
+                                    </div>
+                                    <button class="item-desc__btn">
+                                        Подробнее
+                                    </button>
+                                </div>
+                                <div class="item-modal">
+                                    <div class="item-modal__overlay"></div>
+                                    <div class="item-modal__content">
+                                        <button class="item-modal__close">
+                                            <span></span>
+                                        </button>
+                                        <div class="item-modal__body">
+                                            <h4>Дорадо с овощами гриль</h4>
+                                            <p class="modal_txt-kk">450 ккал</p>
+                                            <h3>1500₽</h3>
+                                            <p class="modal_txt">
+                                                Утонченный торт, джелато, эспрессо, пряные семечки 
+                                                и свежая земляника в гармонии в каждом кусочке.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-items__item">
+                            <div class="product__card">
+                                <div class="item__pict">
+                                    <img src="../../assets/images-gallery/menu/d/4.webp" alt="#"/>
+                                </div>
+                                <div class="item-desc">
+                                    <div class="item-desc__up">
+                                        <p>Кокосовый крем-карамель с сливами и манго</p>
+                                        <p>450₽</p>
+                                    </div>
+                                    <button class="item-desc__btn">
+                                        Подробнее
+                                    </button>
+                                </div>
+                                <div class="item-modal">
+                                    <div class="item-modal__overlay"></div>
+                                    <div class="item-modal__content">
+                                        <button class="item-modal__close">
+                                            <span></span>
+                                        </button>
+                                        <div class="item-modal__body">
+                                            <h4>Дорадо с овощами гриль</h4>
+                                            <p class="modal_txt-kk">450 ккал</p>
+                                            <h3>1500₽</h3>
+                                            <p class="modal_txt">
+                                                Утонченный торт, джелато, эспрессо, пряные семечки 
+                                                и свежая земляника в гармонии в каждом кусочке.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-items__item">
+                            <div class="product__card">
+                                <div class="item__pict">
+                                    <img src="../../assets/images-gallery/menu/d/5.webp" alt="#"/>
+                                </div>
+                                <div class="item-desc">
+                                    <div class="item-desc__up">
+                                        <p>Жареное мороженое с мусом из свежих ягод</p>
+                                        <p>450₽</p>
+                                    </div>
+                                    <button class="item-desc__btn">
+                                        Подробнее
+                                    </button>
+                                </div>
+                                <div class="item-modal">
+                                    <div class="item-modal__overlay"></div>
+                                    <div class="item-modal__content">
+                                        <button class="item-modal__close">
+                                            <span></span>
+                                        </button>
+                                        <div class="item-modal__body">
+                                            <h4>Дорадо с овощами гриль</h4>
+                                            <p class="modal_txt-kk">450 ккал</p>
+                                            <h3>1500₽</h3>
+                                            <p class="modal_txt">
+                                                Утонченный торт, джелато, эспрессо, пряные семечки 
+                                                и свежая земляника в гармонии в каждом кусочке.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-items__item">
+                            <div class="product__card">
+                                <div class="item__pict">
+                                    <img src="../../assets/images-gallery/menu/d/6.webp" alt="#"/>
+                                </div>
+                                <div class="item-desc">
+                                    <div class="item-desc__up">
+                                        <p>Медовая пахлава с грецкими орехами</p>
+                                        <p>550₽</p>
+                                    </div>
+                                    <button class="item-desc__btn">
+                                        Подробнее
+                                    </button>
+                                </div>
+                                <div class="item-modal">
+                                    <div class="item-modal__overlay"></div>
+                                    <div class="item-modal__content">
+                                        <button class="item-modal__close">
+                                            <span></span>
+                                        </button>
+                                        <div class="item-modal__body">
+                                            <h4>Дорадо с овощами гриль</h4>
+                                            <p class="modal_txt-kk">450 ккал</p>
+                                            <h3>1500₽</h3>
+                                            <p class="modal_txt">
+                                                Утонченный торт, джелато, эспрессо, пряные семечки 
+                                                и свежая земляника в гармонии в каждом кусочке.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                </div>
+    
+                <aside class="menu-order">
+                    <a href="#">Онлайн- бронь</a>
+                </aside>
+            </div>
+        </section>
+        
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function(){
+            const burgerButton = document.querySelector('.header-burger');
+            const menuList = document.querySelector('.menu-list');
+    
+            burgerButton.addEventListener('click', function() {
+                burgerButton.classList.toggle('active');
+                menuList.classList.toggle('active');
+            });
+
+            const menuButtons = document.querySelectorAll('.menu-button');
+            const menuSections = document.querySelectorAll('.menu-items');
+
+            function switchCategory(category) {
+                const currentActive = document.querySelector('.menu-items.active');
+                const targetSection = document.getElementById(category + '-category');
+                
+                if (!targetSection) return;
+                
+                // Если уже на активной вкладке - ничего не делаем
+                if (currentActive === targetSection) return;
+                
+                // Обновляем активные кнопки
+                menuButtons.forEach(button => {
+                    button.classList.remove('active');
+                    if (button.getAttribute('data-category') === category) {
+                        button.classList.add('active');
+                    }
+                });
+                
+                // Анимация перехода между разделами
+                if (currentActive) {
+                    const currentCategory = currentActive.id.replace('-category', '');
+                    const currentIndex = Array.from(menuButtons).findIndex(btn => 
+                        btn.getAttribute('data-category') === currentCategory
+                    );
+                    const targetIndex = Array.from(menuButtons).findIndex(btn => 
+                        btn.getAttribute('data-category') === category
+                    );
+                    
+                    // Определяем направление анимации
+                    const directionClass = targetIndex > currentIndex ? 'slide-out-left' : 'slide-out-right';
+                    
+                    currentActive.classList.add(directionClass);
+                    currentActive.classList.remove('active');
+                    
+                    setTimeout(() => {
+                        currentActive.classList.add('hidden');
+                        currentActive.classList.remove(directionClass);
+                        
+                        // Показываем новый раздел
+                        targetSection.classList.remove('hidden');
+                        targetSection.classList.add('active');
+                        
+                        // Анимация входа
+                        const enterDirectionClass = targetIndex > currentIndex ? 'slide-in-right' : 'slide-in-left';
+                        targetSection.classList.add(enterDirectionClass);
+                        
+                        setTimeout(() => {
+                            targetSection.classList.remove(enterDirectionClass);
+                        }, 50);
+                        
+                    }, 300);
+                } else {
+                    // Первое открытие
+                    targetSection.classList.remove('hidden');
+                    targetSection.classList.add('active');
+                }
+            }
+
+            // Добавляем обработчики клика на кнопки
+            menuButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const category = this.getAttribute('data-category');
+                    switchCategory(category);
+                });
+            });
+
+            // По умолчанию показываем основные блюда
+            switchCategory('main');
+        
+
+            // ====== МОДАЛЬНЫЕ ОКНА ======
+
+            // Функция открытия модального окна
+            function openModal(modal) {
+                if (!modal) return;
+                
+                modal.classList.add('active');
+                /* document.body.style.overflow = 'hidden';
+                document.documentElement.style.overflow = 'hidden'; */
+                
+                // Добавляем обработчик для закрытия по клику на оверлей
+                const overlay = modal.querySelector('.item-modal__overlay');
+                if (overlay) {
+                    overlay.addEventListener('click', closeModalHandler);
+                }
+            }
+
+            // Функция закрытия модального окна
+            function closeModal(modal) {
+                if (!modal) return;
+                
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+                document.documentElement.style.overflow = '';
+                
+                // Удаляем обработчик
+                const overlay = modal.querySelector('.item-modal__overlay');
+                if (overlay) {
+                    overlay.removeEventListener('click', closeModalHandler);
+                }
+            }
+
+            // Обработчик закрытия модального окна
+            function closeModalHandler(e) {
+                const modal = this.closest('.item-modal');
+                closeModal(modal);
+            }
+
+            // Открытие модального окна по клику на кнопку "Подробнее"
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('item-desc__btn') || 
+                    e.target.closest('.item-desc__btn')) {
+                    
+                    const button = e.target.classList.contains('item-desc__btn') ? 
+                        e.target : e.target.closest('.item-desc__btn');
+                    
+                    const menuItem = button.closest('.menu-items__item');
+                    if (!menuItem) return;
+                    
+                    const modal = menuItem.querySelector('.item-modal');
+                    if (!modal) {
+                        console.warn('Модальное окно не найдено для карточки');
+                        return;
+                    }
+                    
+                    openModal(modal);
+                    e.preventDefault();
+                }
+            });
+
+            // Закрытие модального окна по клику на крестик
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('item-modal__close') || 
+                    e.target.closest('.item-modal__close')) {
+                    
+                    const closeBtn = e.target.classList.contains('item-modal__close') ? 
+                        e.target : e.target.closest('.item-modal__close');
+                    
+                    const modal = closeBtn.closest('.item-modal');
+                    closeModal(modal);
+                    e.preventDefault();
+                }
+            });
+
+            // Закрытие модального окна по клику на оверлей (уже добавлено в openModal)
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('item-modal__overlay')) {
+                    const modal = e.target.closest('.item-modal');
+                    closeModal(modal);
+                }
+            });
+
+            // Закрытие по ESC
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    const activeModals = document.querySelectorAll('.item-modal.active');
+                    activeModals.forEach(modal => {
+                        closeModal(modal);
+                    });
+                }
+            });
+
+            // Предотвращаем закрытие при клике на контент модального окна
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('.item-modal__content')) {
+                    e.stopPropagation();
+                }
+            });
+
+            // Закрытие модального окна при переходе по ссылкам
+            document.querySelectorAll('.transition-link').forEach(link => {
+                link.addEventListener('click', function() {
+                    const activeModals = document.querySelectorAll('.item-modal.active');
+                    activeModals.forEach(modal => {
+                        closeModal(modal);
+                    });
+                });
+            });
+        });
+    </script>
+
+    <footer>
+        <div class="foot-wrapper">
+            <div class="foot-left">
+                ЭКЛЕКТИКА
+            </div>
+            <div class="foot-right">
+                <p>Следите за нами в соцсетях</p>
+                <div class="foot-icon">
+                    <img src="../../assets/icons/tg.svg" alt="#"/>
+                    <img src="../../assets/icons/vk.svg" alt="#"/>
+                    <img src="../../assets/icons/dzen.svg" alt="#"/>
+                    <img src="../../assets/icons/youtube.svg" alt="#"/>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const duration = 500;
+
+            // Плавное появление страницы при загрузке
+            document.body.style.opacity = 0;
+            requestAnimationFrame(() => {
+                document.body.style.transition = `opacity ${duration}ms ease`;
+                document.body.style.opacity = 1;
+            });
+
+            // Плавный переход при клике
+            function handleLinkClick(e) {
+                e.preventDefault();
+                const href = this.href;
+
+                document.body.classList.add('fade-out');
+                setTimeout(() => {
+                window.location.href = href;
+                }, duration);
+            }
+
+            document.querySelectorAll('.transition-link').forEach(link => {
+                link.addEventListener('click', handleLinkClick);
+            });
+        });
+    </script>
+    
+  </script>
+</html>

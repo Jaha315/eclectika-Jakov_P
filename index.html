@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+
+    <meta name="title" content="Ресторан Эклектика в Москве | Главная">
+    <meta name="description"
+        content="Ресторан «Эклектика» — это место, где сочетаются утонченный вкус и теплая атмосфера. «Эклектика» предлагает уютные залы для семейных ужинов, романтических свиданий и деловых обедов. Мы ценим ваше время и комфорт, поэтому обеспечиваем высокий уровень сервиса.">
+    <meta name="keywords" content="ресторан, restaurant, Москва, обед, ужин, эклектика, кухня, блюда, еда">
+    <meta name="robots" content="index, follow">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="language" content="ru">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+
+    
+    
+    <title>🍽️ Ресторан Эклектика в Москве | Главная 🍷</title>
+
+    <script>
+        const text = "🍽️ Ресторан Эклектика в Москве | Главная 🍷";
+        const windowSize = 30;       // длина видимой части
+        const speed = 125;            // чем меньше — тем быстрее
+        const pauseTime = 1000;      // пауза после полного прохода
+
+        const paddedText = " ".repeat(windowSize) + text; // пробелы слева для fade-in
+        let offset = 0;
+        let lastTime = 0;
+        let paused = false;
+        let pauseUntil = 0;
+
+        const titleTag = document.querySelector("title");
+
+        function updateTitle(time) {
+        if (paused) return;
+
+        // Пауза после полного прохода текста
+        if (offset >= paddedText.length && time < pauseUntil) {
+            requestAnimationFrame(updateTitle);
+            return;
+        }
+
+        if (offset >= paddedText.length && time >= pauseUntil) {
+            offset = 0;
+        }
+
+        if (time - lastTime >= speed) {
+            const visibleChars = Math.min(windowSize, offset + windowSize > paddedText.length ? paddedText.length - offset : windowSize);
+            const fadeText = " ".repeat(windowSize - visibleChars) + paddedText.slice(offset, offset + visibleChars);
+
+            titleTag.textContent = fadeText;
+
+            offset++;
+            if (offset >= paddedText.length) pauseUntil = time + pauseTime;
+
+            lastTime = time;
+        }
+
+        requestAnimationFrame(updateTitle);
+        }
+
+        // Пауза при неактивной вкладке
+        document.addEventListener("visibilitychange", () => {
+        paused = document.hidden;
+        if (!paused) requestAnimationFrame(updateTitle);
+        });
+
+        // Запускаем анимацию
+        requestAnimationFrame(updateTitle);
+    </script>
+
+    <link rel="stylesheet" href="styles/fonts.css">
+    <link rel="stylesheet" href="styles/home.css">
+    <link rel="stylesheet" href="styles/navbar.css">
+    <link rel="stylesheet" href="styles/colors.css">
+    <link rel="stylesheet" href="styles/common.css">
+
+  </head>
+  <body>
+    <header>
+        <nav class="menu">
+            <h1>Эклектика</h1>
+            <div class="header-burger"><span></span></div>
+            <ul class="menu-list">
+                <li><a class="ajax-link" href="index.html">Главная</a></li>
+                <li><a class="ajax-link" href="pages/menu/index.html">Меню</a></li>
+                <li><a class="ajax-link" href="pages/contact/index.html">Контакты</a></li>
+            </ul>
+        </nav>
+
+    </header>
+    
+    <main>
+        <section class="intro">
+            <div class="intro-wrapp">
+                <h2 class="intro-title">
+                    Ресторан<br/>
+                    «ЭКЛЕКТИКА»
+                </h2>
+                <div class="intro-btn">
+                    <a href="pages/contact/index.html">
+                        <button class="big-btn">Забронировать онлайн</button>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="about">
+            <div class="left-pict">
+                <img src="assets/images-gallery/gallery_about.webp" alt="#"/>
+            </div>
+            <div class="rigth-item">
+                <div class="right-item-content">
+                    <h2>О нас</h2>
+                    <p>
+                        Ресторан «Эклектика» — это место, где сочетаются 
+                        утонченный вкус и теплая атмосфера.
+                        Наши шеф-повара тщательно подбирают 
+                        ингредиенты и создают блюда с любовью к каждому клиенту. 
+                    </p>
+                    <p>
+                        «Эклектика» предлагает уютные залы для семейных ужинов, 
+                        романтических свиданий и деловых обедов.
+                        Мы ценим ваше время и комфорт, поэтому обеспечиваем высокий уровень сервиса. 
+                    </p>
+                    <p>
+                        Добро пожаловать в мир великолепных вкусов и неповторимых воспоминаний.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="reviews" id="reviews">
+
+            <button class="left-arrow butt">
+                <img src="assets/icons/big-right-arrow.svg" alt="#"/>
+            </button>
+
+            <div class="reviews-content">
+                <div class="reviews-title">
+                    Отзывы
+                </div>
+                
+                <div class="reviews-items">
+                    <div class="reviews-item visible">
+                        <div class="reviews-pict">
+                            <img src="assets/images-reviews/reviewNatalya.png" alt="#"/>
+                        </div>
+    
+                        
+                        <div class="reviews-item-up">
+                            <div class="reviews-item-name">
+                                Наталья Иванова
+                            </div>
+                            <div class="reviews-item-star">
+                                <img src="assets/icons/star.svg" alt="#"/>
+                                <img src="assets/icons/star.svg" alt="#"/>
+                                <img src="assets/icons/star.svg" alt="#"/>
+                                <img src="assets/icons/star.svg" alt="#"/>
+                                <img src="assets/icons/star.svg" alt="#"/>
+                            </div>
+                        </div>
+                        <div class="reviews-item-txt">
+                            Посетили семейный ресторан вместе с мужем и детьми — отличное место для семейного ужина! 
+                            Обстановка очень уютная, а обслуживание выше всяких похвал. Наши дети в восторге от детского меню, 
+                            которое оказалось не только вкусным, но и заботливо подготовленным с учетом детских предпочтений.
+                        </div>
+                        
+                    </div>
+    
+                    <div class="reviews-item hidden">
+                        <div class="reviews-pict">
+                            <img src="assets/images-reviews/reviewAleksandr.png" alt="#"/>
+                        </div>
+    
+                       
+                        <div class="reviews-item-up">
+                            <div class="reviews-item-name">
+                                Александр Петров
+                            </div>
+                            <div class="reviews-item-star">
+                                <img src="assets/icons/star.svg" alt="#"/>
+                                <img src="assets/icons/star.svg" alt="#"/>
+                                <img src="assets/icons/star.svg" alt="#"/>
+                                <img src="assets/icons/star.svg" alt="#"/>
+                                <img src="assets/icons/star.svg" alt="#"/>
+                            </div>
+                        </div>
+                        <div class="reviews-item-txt">
+                            Этот ресторан — настоящая находка! Проводил здесь деловой ужин с партнерами, и все остались в восторге. 
+                            Обслуживание на высшем уровне, персонал внимателен к каждой детали. Кухня порадовала своим разнообразием. 
+                            Отличное место для деловых встреч и ужинов в уютной обстановке. Рекомендую!
+                        </div>
+                       
+                    </div>
+
+                    <div class="reviews-item hidden">
+                        <div class="reviews-pict">
+                            <img src="assets/images-reviews/reviewIgor.png" alt="#"/>
+                        </div>
+    
+                       
+                        <div class="reviews-item-up">
+                            <div class="reviews-item-name">
+                                Игорь Ковалев
+                            </div>
+                            <div class="reviews-item-star">
+                                <img src="assets/icons/star.svg" alt="#"/>
+                                <img src="assets/icons/star.svg" alt="#"/>
+                                <img src="assets/icons/star.svg" alt="#"/>
+                                <img src="assets/icons/star.svg" alt="#"/>
+                                <img src="assets/icons/star.svg" alt="#"/>
+                            </div>
+                        </div>
+                        <div class="reviews-item-txt">
+                            Провели здесь день рождения — атмосфера просто великолепная. 
+                            Персонал веселый и отзывчивый, кухня порадовала. Особенно 
+                            понравились закуски к пиву! Обязательно будем возвращаться,
+                            чтобы попробовать все блюда из меню.
+                        </div>
+                       
+                    </div>
+
+                    <div class="reviews-item hidden">
+                        <div class="reviews-pict">
+                            <img src="assets/images-reviews/reviewMarina.png" alt="#"/>
+                        </div>
+    
+                       
+                        <div class="reviews-item-up">
+                            <div class="reviews-item-name">
+                                Марина Соколова
+                            </div>
+                            <div class="reviews-item-star">
+                                <img src="assets/icons/star.svg" alt="#"/>
+                                <img src="assets/icons/star.svg" alt="#"/>
+                                <img src="assets/icons/star.svg" alt="#"/>
+                                <img src="assets/icons/star.svg" alt="#"/>
+                                <img src="assets/icons/star.svg" alt="#"/>
+                            </div>
+                        </div>
+                        <div class="reviews-item-txt">
+                            Посетили семейный ресторан с подругами на девичнике, 
+                            и это был наш лучший выбор! У нас был волшебный вечер — 
+                            вкусная еда, отличные коктейли и веселая атмосфера. 
+                            Обязательно вернемся сюда с мужьями! Очень рекомендую 
+                            для дружеских посиделок и праздников.
+                        </div>
+                       
+                    </div>
+
+                    <button class="reviews-btn">Показать еще</button>
+                </div>
+                
+                
+            </div>
+            <button class="right-arrow butt">
+                <img src="assets/icons/big-right-arrow.svg" alt="#"/>
+            </button>
+        </section>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                // Бургер-меню
+                const burgerButton = document.querySelector('.header-burger');
+                const menuList = document.querySelector('.menu-list');
+                
+                if (burgerButton && menuList) {
+                    burgerButton.addEventListener('click', function() {
+                        burgerButton.classList.toggle('active');
+                        menuList.classList.toggle('active');
+                    });
+                }
+
+                // Слайдер отзывов
+                class ReviewsSlider {
+                    constructor() {
+                        // Элементы управления
+                        this.leftArrow = document.querySelector('.left-arrow');
+                        this.rightArrow = document.querySelector('.right-arrow');
+                        this.reviewsButton = document.querySelector('.reviews-btn');
+                        
+                        // Все карточки отзывов
+                        this.allCards = document.querySelectorAll('.reviews-item');
+                        
+                        // Состояние слайдера
+                        this.currentIndex = 0; // Текущая позиция
+                        this.cardsPerPage = this.getCardsPerPage(); // Карточек на странице
+                        this.isAnimating = false; // Флаг анимации
+                        
+                        this.init();
+                    }
+                    
+                    // Определяем количество карточек в зависимости от ширины экрана
+                    getCardsPerPage = () => window.innerWidth > 767 ? 2 : 1;
+                    
+                    // Инициализация слайдера
+                    init = () => {
+                        this.bindEvents();
+                        this.updateDisplay();
+                        this.toggleButtonVisibility();
+                    }
+                    
+                    // Навешиваем обработчики событий
+                    bindEvents = () => {
+                        // Обработчики для стрелок
+                        this.leftArrow?.addEventListener('click', this.prevSlide);
+                        this.rightArrow?.addEventListener('click', this.nextSlide);
+                        
+                        // Обработчик для кнопки "Показать еще"
+                        this.reviewsButton?.addEventListener('click', this.showAll);
+                        
+                        // Обработчик ресайза с дебаунсом
+                        let resizeTimeout;
+                        window.addEventListener('resize', () => {
+                            clearTimeout(resizeTimeout);
+                            resizeTimeout = setTimeout(this.handleResize, 150);
+                        });
+                    }
+                    
+                    // Обработчик изменения размера окна
+                    handleResize = () => {
+                        const oldCardsPerPage = this.cardsPerPage;
+                        this.cardsPerPage = this.getCardsPerPage();
+                        
+                        // Сбрасываем позицию если изменилось количество карточек на странице
+                        if (oldCardsPerPage !== this.cardsPerPage) {
+                            this.currentIndex = 0;
+                            this.updateDisplay();
+                            this.toggleButtonVisibility();
+                        }
+                    }
+                    
+                    // Обновляем отображение карточек
+                    updateDisplay = () => {
+                        this.allCards.forEach((card, index) => {
+                            const isVisible = index >= this.currentIndex && 
+                                            index < this.currentIndex + this.cardsPerPage;
+                            
+                            if (isVisible) {
+                                card.classList.remove('hidden');
+                                card.classList.add('visible', 'active');
+                            } else {
+                                card.classList.remove('visible', 'active');
+                                card.classList.add('hidden');
+                            }
+                        });
+                    }
+                    
+                    // Переход к предыдущим карточкам
+                    prevSlide = () => {
+                        if (this.isAnimating || this.currentIndex === 0) return;
+                        
+                        this.isAnimating = true;
+                        const newIndex = this.currentIndex - this.cardsPerPage;
+                        
+                        // Анимация: текущие уезжают ВЛЕВО, новые приезжают СПРАВА
+                        this.animateSlide('out-left', 'in-right', newIndex);
+                    }
+                    
+                    // Переход к следующим карточкам
+                    nextSlide = () => {
+                        if (this.isAnimating || this.currentIndex + this.cardsPerPage >= this.allCards.length) return;
+                        
+                        this.isAnimating = true;
+                        const newIndex = this.currentIndex + this.cardsPerPage;
+                        
+                        // Анимация: текущие уезжают ВПРАВО, новые приезжают СЛЕВА
+                        this.animateSlide('out-right', 'in-left', newIndex);
+                    }
+                    
+                    // Универсальная функция анимации перехода
+                    animateSlide = (outAnimation, inAnimation, newIndex) => {
+                        const oldIndex = this.currentIndex;
+                        
+                        // Анимация ухода текущих карточек
+                        this.animateCardsOut(oldIndex, outAnimation);
+                        
+                        setTimeout(() => {
+                            // Скрываем старые карточки
+                            this.hideCards(oldIndex);
+                            
+                            // Обновляем индекс
+                            this.currentIndex = newIndex;
+                            
+                            // Показываем новые карточки
+                            this.showCards(newIndex, inAnimation);
+                            
+                            // Анимируем появление новых карточек
+                            setTimeout(() => {
+                                this.animateCardsIn(newIndex);
+                                this.isAnimating = false;
+                            }, 25);
+                        }, 100);
+                    }
+                    
+                    // Анимация ухода карточек
+                    animateCardsOut = (startIndex, animationType) => {
+                        for (let i = startIndex; i < startIndex + this.cardsPerPage; i++) {
+                            const card = this.allCards[i];
+                            if (!card) continue;
+                            
+                            card.classList.add(`slide-${animationType}`);
+                            card.classList.remove('active');
+                        }
+                    }
+                    
+                    // Анимация появления карточек
+                    animateCardsIn = (startIndex) => {
+                        for (let i = startIndex; i < startIndex + this.cardsPerPage; i++) {
+                            const card = this.allCards[i];
+                            if (!card) continue;
+                            
+                            card.classList.add('active');
+                            card.classList.remove('slide-in-left', 'slide-in-right');
+                        }
+                    }
+                    
+                    // Скрытие карточек
+                    hideCards = (startIndex) => {
+                        for (let i = startIndex; i < startIndex + this.cardsPerPage; i++) {
+                            const card = this.allCards[i];
+                            if (card) {
+                                card.classList.add('hidden');
+                                card.classList.remove('visible', 'slide-out-left', 'slide-out-right');
+                            }
+                        }
+                    }
+                    
+                    // Показ карточек
+                    showCards = (startIndex, animationType) => {
+                        for (let i = startIndex; i < startIndex + this.cardsPerPage; i++) {
+                            const card = this.allCards[i];
+                            if (card) {
+                                card.classList.remove('hidden');
+                                card.classList.add('visible', `slide-${animationType}`);
+                            }
+                        }
+                    }
+                    
+                    // Показать все карточки (для мобильной версии)
+                    showAll = () => {
+                        this.allCards.forEach(card => {
+                            card.classList.remove('hidden', 'slide-in-left', 'slide-in-right', 'slide-out-left', 'slide-out-right');
+                            card.classList.add('visible', 'active');
+                        });
+                        this.reviewsButton.style.display = 'none';
+                        
+                        // Скрываем стрелки при показе всех отзывов
+                        this.leftArrow && (this.leftArrow.style.display = 'none');
+                        this.rightArrow && (this.rightArrow.style.display = 'none');
+                    }
+                    
+                    // Переключение видимости кнопок в зависимости от разрешения
+                    toggleButtonVisibility = () => {
+                        if (!this.reviewsButton) return;
+                        
+                        const isMobile = window.innerWidth <= 767;
+                        this.reviewsButton.style.display = isMobile ? 'block' : 'none';
+                        
+                        // Показываем/скрываем стрелки в зависимости от разрешения
+                        this.leftArrow && (this.leftArrow.style.display = isMobile ? 'none' : 'block');
+                        this.rightArrow && (this.rightArrow.style.display = isMobile ? 'none' : 'block');
+                    }
+                };
+
+                // Инициализация слайдера при загрузке DOM
+                new ReviewsSlider();
+            });
+        </script>
+
+        <section class="contact">
+            <div class="left-pict">
+                <img src="assets/images-gallery/contact.webp" alt="#"/>
+            </div>
+            <div class="cont-rigth-item">
+                <div class="cont-right-item-content">
+                    <h2>Мы открыты:</h2>
+                    <p>
+                        Пн-Чт с 18:00 до 23:00<br/>
+                        Пт с 17:00 до 23:00<br/>
+                        Сб-Вс с 12:00 до 23:00<br/>
+                    </p>
+                    <p>
+                        Москва, ул. Ленина, д.11<br/>
+                        <a href="tel:+7 (911) 000-00-80">+7 (911) 000-00-80</a>
+                    </p>
+                    
+                    
+                    <button>Забронировать онлайн</button>
+                    
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="foot-wrapper">
+            <div class="foot-left">
+                ЭКЛЕКТИКА
+            </div>
+            <div class="foot-right">
+                <p>Следите за нами в соцсетях</p>
+                <div class="foot-icon">
+                    <img src="assets/icons/tg.svg" alt="#"/>
+                    <img src="assets/icons/vk.svg" alt="#"/>
+                    <img src="assets/icons/dzen.svg" alt="#"/>
+                    <img src="assets/icons/youtube.svg" alt="#"/>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const duration = 500; // продолжительность анимации в ms
+
+            // Плавное появление страницы при загрузке
+            document.body.style.opacity = 0;
+            requestAnimationFrame(() => {
+                document.body.style.transition = `opacity ${duration}ms ease`;
+                document.body.style.opacity = 1;
+            });
+
+            // Функция для перехода по ссылке с анимацией
+            function handleLinkClick(e) {
+                e.preventDefault();
+                const href = this.href;
+
+                document.body.classList.add('fade-out');
+                setTimeout(() => {
+                window.location.href = href;
+                }, duration);
+            }
+
+            // Навешиваем обработчики на все ссылки с классом transition-link
+            document.querySelectorAll('.transition-link').forEach(link => {
+                link.addEventListener('click', handleLinkClick);
+            });
+        });
+    </script>
+  </body>
+</html>
